@@ -77,6 +77,8 @@ Keep the returned run, session and control revision. Use `ask_question` for team
 
 Claims are leases that each report, question or run read renews. After 30 minutes of silence another agent may take an item over; `ITEM_RELEASED` on your next report means it did, so read the plan and the run again. If your session dies, call `start_run` again: the same connection takes its own unfinished items back after two minutes of silence (the error says how long is left).
 
+When `start_run` takes items over, its answer lists them in `takeovers` (each item, the run it came from, why, and how long that run had been quiet). Tell the person which items you took from which run. A run that lost all its unfinished items this way reads as `cancelled` with `closedBy: "takeover"` in `read_run`, and each item's `release` names the run that took it; it isn't orphaned. Don't leave runs like that behind yourself: before you end a session, finish, skip or defer every item you claimed.
+
 ## Report
 
 Report meaningful progress and blockers at the end of each step and at least every 20 minutes during a long one. Write for a narrow panel: one or two sentences, the SHA and the PR as plain refs (kenno shortens and links them), and no local paths.
